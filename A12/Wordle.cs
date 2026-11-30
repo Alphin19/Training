@@ -36,11 +36,9 @@ class Wordle {
                case EState.Invalid:
                   PrintMessage ($"{guess} is not a valid word", ConsoleColor.Yellow);
                   break;
-
                case EState.Correct:
                   PrintMessage ($"You guessed the word {mSecretWord}!", ConsoleColor.Green);
                   break;
-
                case EState.AttemptsExhausted:
                   PrintMessage ($"The word was {mSecretWord}", ConsoleColor.Red);
                   break;
@@ -87,8 +85,6 @@ class Wordle {
             CursorLeft = keyPosition;
          }
       }
-
-      // Clears the previous message
       SetCursorPosition (0, MESSAGE_ROW);
       Write (new string (' ', Math.Max (0, WindowWidth - 1)));
    }
