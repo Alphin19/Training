@@ -8,10 +8,7 @@
 
 #region class program------------------------------------------------------------------------------
 class Program {
-   #region methods---------------------------------------------------
-   /// <summary>
-   /// Finds anagrams in a word list and sorts groups by word count in descending order
-   /// </summary>
+   // Finds anagrams in a word list and sorts groups by word count in descending order
    static void Main () {
       string[] words = File.ReadAllLines ("anagram.txt");
       var anagramGroups = words.GroupBy (word => new string ([.. word.Order ()]))
@@ -19,6 +16,5 @@ class Program {
       var result = anagramGroups.Select (group => group.Count () + " " + string.Join (" ", group));
       File.WriteAllLines ("anagrams.txt", result);
    }
-   #endregion
 }
 #endregion
