@@ -9,15 +9,11 @@ using static System.Console;
 
 #region class WordleView --------------------------------------------------------------------------
 class WordleView {
-   #region Constructor ----------------------------------------------------------------------------
-   readonly Wordle mGame;
-   int mColumn = 0;
-   string mMessage = "";
-
+   #region Constructors ---------------------------------------------
    public WordleView (Wordle game) => mGame = game;
    #endregion
 
-   #region Public Methods -------------------------------------------------------------------------
+   #region Methods --------------------------------------------------
    // Runs the game
    public void Run () {
       CursorVisible = false;
@@ -71,7 +67,7 @@ class WordleView {
    }
    #endregion
 
-   #region Implementation -------------------------------------------------------------------------
+   #region Implementation -------------------------------------------
    // Displays the game
    void Display () {
       if (mWindowWidth != WindowWidth) {
@@ -98,7 +94,7 @@ class WordleView {
       Write (new string ('─', 36));
       // Display alphabetical keyboard
       SetCursorPosition (keyboardX, 15);
-      for(int i = 0; i < 26; i++) {
+      for (int i = 0; i < 26; i++) {
          char c = (char)('A' + i);
          ConsoleColor color = mGame.KeyColor.TryGetValue (c, out var keyColor)
                ? keyColor : ConsoleColor.White;
@@ -136,6 +132,12 @@ class WordleView {
          .Select (i => mGame.Letters[mGame.Row * Wordle.WORDSIZE + i].letter).ToArray ());
    }
    #endregion
+
+   #region Fields ---------------------------------------------------
+   readonly Wordle mGame;
+   int mColumn = 0;
+   string mMessage = "";
    int mWindowWidth = WindowWidth;
+   #endregion
 }
 #endregion
