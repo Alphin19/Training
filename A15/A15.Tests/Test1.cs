@@ -3,70 +3,70 @@
 // Copyright (c) Trumpf Metamation India.
 // ------------------------------------------------------------------------------------------------
 // Test1.cs
-// Tests the Priority queue implementation.
+// Tests the Priority Queue implementation.
 // ------------------------------------------------------------------------------------------------
 using PriorityQueue;
 
 #region class CustomPriorityQueueTest -------------------------------------------------------------
 [TestClass]
-///<summary>Tests the Priority queue implementation</summary>
+///<summary>Tests the Priority Queue implementation</summary>
 public sealed class CustomPriorityQueueTest {
    #region Constructor ----------------------------------------------
-   public CustomPriorityQueueTest () => queue = new ();
+   public CustomPriorityQueueTest () => mQueue = new ();
    #endregion
 
    #region Tests ----------------------------------------------------
    [TestMethod]
-   /// <summary>Tests dequeue operation on an empty queue</summary>
+   /// <summary>Tests dequeue operation on an empty Queue</summary>
    public void TestEmptyDequeue () {
-      queue.Clear ();
-      queue.Enqueue (45);
+      mQueue.Clear ();
+      mQueue.Enqueue (45);
       bool isThrown = false;
       for (int i = 0; i < 2; i++) {
          try {
-            queue.Dequeue ();
+            mQueue.Dequeue ();
          } catch (InvalidOperationException) {
             isThrown = true;
          }
       }
       Assert.IsTrue (isThrown);
-      Assert.IsTrue (queue.IsEmpty);
+      Assert.IsTrue (mQueue.IsEmpty);
    }
 
    [TestMethod]
    /// <summary>Tests enqueue and dequeue operations with multiple elements</summary>
    public void TestEnqueueDequeue () {
-      queue.Clear ();
+      mQueue.Clear ();
       List<int> nums = [85, 42, 96, 27, 42, 18, 9, 51, 33, 0, -34];
-      nums.ForEach (queue.Enqueue);
+      nums.ForEach (mQueue.Enqueue);
       nums.Sort ();
       int idx = 0,
       count = nums.Count;
-      while (!queue.IsEmpty) {
-         Assert.AreEqual (count--, queue.Count);
-         Assert.AreEqual (nums[idx++], queue.Dequeue ());
+      while (!mQueue.IsEmpty) {
+         Assert.AreEqual (count--, mQueue.Count);
+         Assert.AreEqual (nums[idx++], mQueue.Dequeue ());
       }
    }
 
    [TestMethod]
    /// <summary>Tests enqueue and dequeue operations with randomly generated elements</summary>
    public void TestRandom () {
-      queue.Clear ();
+      mQueue.Clear ();
       Random random = new ();
       List<int> nums = [];
       for (int i = 0; i < 10; i++) {
          int n = random.Next (100);
-         queue.Enqueue (n);
+         mQueue.Enqueue (n);
          nums.Add (n);
       }
       nums.Sort ();
       int idx = 0;
-      while (!queue.IsEmpty) Assert.AreEqual (nums[idx++], queue.Dequeue ());
+      while (!mQueue.IsEmpty) Assert.AreEqual (nums[idx++], mQueue.Dequeue ());
    }
    #endregion
 
    #region Private data ---------------------------------------------
-   MyPriorityQueue<int> queue;
+   MyPriorityQueue<int> mQueue;
    #endregion
 }
 #endregion

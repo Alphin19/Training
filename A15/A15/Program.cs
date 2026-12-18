@@ -15,9 +15,6 @@ public class MyPriorityQueue<T> where T : IComparable<T> {
 
    /// <summary>Returns the number of elements in the queue</summary>
    public int Count => mItems.Count;
-
-   /// <summary>Removes all elements</summary>
-   public void Clear () => mItems.Clear ();
    #endregion
 
    #region Methods --------------------------------------------------
@@ -37,6 +34,9 @@ public class MyPriorityQueue<T> where T : IComparable<T> {
       if (!IsEmpty) MoveDown (0);
       return result;
    }
+
+   /// <summary>Removes all elements</summary>
+   public void Clear () => mItems.Clear ();
    #endregion
 
    #region Implementation -------------------------------------------
