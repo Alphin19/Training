@@ -3,20 +3,12 @@
 // Copyright (c) TRUMPF Metamation India.
 // ------------------------------------------------------------------------------------------------
 // Program.cs
-// Entry point for the Wordle game.
-// ------------------------------------------------------------------------------------------------
+// Entry point for the wordle game.
+// ------------------------------------------------------------------------------------------------using System.Text;
+using static System.Console;
 using System.Text;
 
-#region class Program -----------------------------------------------------------------------------
-class Program {
-   #region Methods --------------------------------------------------
-   /// <summary>Starts the Wordle game</summary>
-   static void Main () {
-      Console.OutputEncoding = Encoding.UTF8;
-      Console.InputEncoding = Encoding.UTF8;
-      Wordle game = new ();
-      game.Run ();
-   }
-   #endregion
-}
-#endregion
+Wordle wordle = new ();
+WordleView view = new (wordle);
+OutputEncoding = new UnicodeEncoding ();
+view.Run ();
