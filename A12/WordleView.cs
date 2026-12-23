@@ -5,6 +5,7 @@
 // WordleView.cs
 // Implements the Wordle game Console UI Logic.
 // ------------------------------------------------------------------------------------------------
+using System.Text;
 using static System.Console;
 
 #region class WordleView --------------------------------------------------------------------------
@@ -16,13 +17,12 @@ class WordleView {
    #region Methods --------------------------------------------------
    // Runs the game
    public void Run () {
-      CursorVisible = false;
-      Clear ();
+      ClearScreen ();
       try {
          Display ();
          while (!mGame.IsGameOver) {
             ConsoleKeyInfo key = ReadKey (true);
-            mMessage = "";
+            mMessage = ("", default);
             switch (key.Key) {
                case ConsoleKey.Backspace or ConsoleKey.LeftArrow:
                   if (mColumn > 0) {
@@ -34,13 +34,13 @@ class WordleView {
                   if (mColumn == Wordle.WORDSIZE) {
                      string guess = GetGuess ();
                      EState state = mGame.UpdateState (guess);
-                     if (state == EState.Invalid) mMessage = "Invalid word";
+                     if (state == EState.Invalid) mMessage = ($"{guess} is not a valid word", ConsoleColor.Yellow);
                      else {
                         mColumn = 0;
                         if (state == EState.Correct)
-                           mMessage = $"You found the word in {mGame.Row} tries";
+                           mMessage = ($"You found the word in {mGame.Row} tries", ConsoleColor.Green);
                         else if (state == EState.AttemptsExhausted)
-                           mMessage = $"The word was {mGame.SecretWord}";
+                           mMessage = ($"The word was {mGame.SecretWord}", ConsoleColor.Red);
                      }
                   }
                   break;
@@ -68,10 +68,17 @@ class WordleView {
    #endregion
 
    #region Implementation -------------------------------------------
+   static void ClearScreen () {
+      OutputEncoding = Encoding.UTF8;
+      ResetColor ();
+      Clear ();
+      Write ("\x1b[2J\x1b[3J\x1b[H");
+      CursorVisible = false;
+   }
    // Displays the game
    void Display () {
       if (mWindowWidth != WindowWidth) {
-         Clear ();
+         ClearScreen ();
          mWindowWidth = WindowWidth;
       }
       int boardX = Math.Max (0, (mWindowWidth - 15) / 2);
@@ -111,10 +118,11 @@ class WordleView {
       // Display centred message
       SetCursorPosition (0, 23);
       Write (new string (' ', WindowWidth));
-      int messageX = Math.Max (0, (WindowWidth - mMessage.Length) / 2);
+      var (message, msgColor) = mMessage;
+      int messageX = Math.Max (0, (WindowWidth - message.Length) / 2);
       SetCursorPosition (messageX, 23);
-      ForegroundColor = ConsoleColor.Green;
-      Write (mMessage);
+      ForegroundColor = msgColor;
+      Write (message);
       ResetColor ();
    }
 
@@ -128,15 +136,15 @@ class WordleView {
    // Gets the entered word
    string GetGuess () {
       return new string (
-         Enumerable.Range (0, Wordle.WORDSIZE)
-         .Select (i => mGame.Letters[mGame.Row * Wordle.WORDSIZE + i].letter).ToArray ());
+         [.. Enumerable.Range (0, Wordle.WORDSIZE).Select
+         (i => mGame.Letters[mGame.Row * Wordle.WORDSIZE + i].letter)]);
    }
    #endregion
 
-   #region Fields ---------------------------------------------------
+   #region Private Data ---------------------------------------------
    readonly Wordle mGame;
-   int mColumn = 0;
-   string mMessage = "";
+   int mColumn;
+   (string, ConsoleColor) mMessage = ("", default);
    int mWindowWidth = WindowWidth;
    #endregion
 }

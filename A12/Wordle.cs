@@ -5,18 +5,34 @@
 // Wordle.cs
 // Implements the Wordle game logic and manages game state.
 // ------------------------------------------------------------------------------------------------
-using System.Reflection;
 
 #region class Wordle ------------------------------------------------------------------------------
 class Wordle {
    #region Constructor ----------------------------------------------
    /// <summary>Initializes the game by loading word lists and selecting a secret word</summary>
    public Wordle () {
-      mValidWords = [.. ReadWordList ("Validate 1.txt")];
-      mSecretWord = ReadWordList ("guess 1.txt")[Random.Shared.Next (
-         ReadWordList ("guess 1.txt").Length)];
+      mValidWords = [.. File.ReadAllLines ("Validate_1.txt")];
+      var wordList = File.ReadAllLines ("guess_1.txt");
+      mSecretWord = wordList[Random.Shared.Next (wordList.Length)];
       mLetters = new LetterColor[ATTEMPTS * WORDSIZE];
    }
+   #endregion
+
+   #region Properties -----------------------------------------------
+   /// <summary>Returns true if the game is over</summary>
+   public bool IsGameOver { get; private set; }
+
+   /// <summary>Returns the secret word</summary>
+   public string SecretWord => mSecretWord;
+
+   /// <summary>Returns the current row</summary>
+   public int Row => mRow;
+
+   /// <summary>Returns the letters and their display colors</summary>
+   public LetterColor[] Letters => mLetters;
+
+   /// <summary>Returns the keyboard colors</summary>
+   public Dictionary<char, ConsoleColor> KeyColor => mKeyColor;
    #endregion
 
    #region Methods --------------------------------------------------
@@ -81,40 +97,6 @@ class Wordle {
       ConsoleColor.DarkGray => 1,
       _ => 0
    };
-
-   // Reads words from an embedded text file and returns them as an array
-   static string[] ReadWordList (string name) {
-      var assembly = Assembly.GetExecutingAssembly ();
-      string? resourceName = assembly.GetManifestResourceNames ()
-         .FirstOrDefault (resource => resource.Replace ('_', ' ')
-         .EndsWith (name, StringComparison.OrdinalIgnoreCase))
-         ?? throw new FileNotFoundException ($"Embedded resource {name} was not found.");
-      using var stream = assembly.GetManifestResourceStream (resourceName)!;
-      using var reader = new StreamReader (stream);
-      return reader.ReadToEnd ()
-         .Split (["\r\n", "\r", "\n"], StringSplitOptions.RemoveEmptyEntries)
-         .Select (word => word.Trim ().ToUpperInvariant ())
-         .Where (word => word.Length == WORDSIZE && word.All (char.IsAsciiLetter))
-         .Distinct ()
-         .ToArray ();
-   }
-   #endregion
-
-   #region Properties -----------------------------------------------
-   /// <summary>Returns true if the game is over</summary>
-   public bool IsGameOver { get; private set; }
-
-   /// <summary>Returns the secret word</summary>
-   public string SecretWord => mSecretWord;
-
-   /// <summary>Returns the current row</summary>
-   public int Row => mRow;
-
-   /// <summary>Returns the letters and their display colors</summary>
-   public LetterColor[] Letters => mLetters;
-
-   /// <summary>Returns the keyboard colors</summary>
-   public Dictionary<char, ConsoleColor> KeyColor => mKeyColor;
    #endregion
 
    #region Private Data ---------------------------------------------
@@ -122,12 +104,11 @@ class Wordle {
    readonly string mSecretWord;
    readonly LetterColor[] mLetters;
    readonly Dictionary<char, ConsoleColor> mKeyColor = [];
-   int mRow = 0;
+   int mRow;
    #endregion
 
    #region Constants ------------------------------------------------
-   public const int ATTEMPTS = 6;
-   public const int WORDSIZE = 5;
+   public const int ATTEMPTS = 6, WORDSIZE = 5;
    #endregion
 }
 #endregion
@@ -138,11 +119,6 @@ record struct LetterColor (char letter, ConsoleColor color);
 #endregion
 
 #region Enum EState -------------------------------------------------
-/// <summary>Represents the possible states of a submitted guess</summary>
-enum EState {
-   Valid,
-   Invalid,
-   Correct,
-   AttemptsExhausted
-}
+// Represents the possible states of a submitted guess
+enum EState { Valid, Invalid, Correct, AttemptsExhausted };
 #endregion
