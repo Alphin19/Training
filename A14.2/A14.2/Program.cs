@@ -17,7 +17,6 @@ namespace WordleGame;
 public class Wordle {
    #region Constructor ----------------------------------------------
    /// <summary>Loads the word lists and picks the secret word</summary>
-   /// <param name="secret">Forces the secret word (used by the tests), random if null</param>
    public Wordle (string? secret = null) {
       mDict = LoadStrings ("dict-5.txt");
       if (secret == null) {
@@ -48,7 +47,6 @@ public class Wordle {
       if (GameOver) return;
       mBadWord = null;
       if (info.Key is ConsoleKey.LeftArrow or ConsoleKey.Backspace && mX > 0) {
-         // Erase the last character
          Set (--mX, ' ');
          return;
       }
@@ -65,8 +63,6 @@ public class Wordle {
       }
       char ch = char.ToUpper (info.KeyChar);
       if (ch is >= 'A' and <= 'Z' && mX < LETTERS) Set (mX++, ch);
-
-      // Sets a character in the current guess
       void Set (int x, char ch) {
          var array = mGuess[mY].ToCharArray ();
          array[x] = ch;
@@ -74,8 +70,7 @@ public class Wordle {
       }
    }
 
-   /// <summary>Writes the board (and the result, if the game is over) to a text file.
-   /// Colors are marked as {green}, [blue], (dark gray) and &lt;yellow&gt;</summary>
+   /// <summary>Writes the board and game result to a text file, marking letter colors.</summary>
    public void SaveBoard (string file) {
       mOutput = new StringBuilder ();
       mRow = -1;
@@ -111,7 +106,7 @@ public class Wordle {
 
       // The keyboard hint display
       int left = mCenter - 16;
-      Put (left, KBDY - 2, DarkGray, new string ('_', 31));
+      Put (left, KBDY - 2, Gray, new string ('_', 31));
       for (int i = 0; i < 26; i++) {
          char ch = (char)('A' + i);
          Put (left + i % 7 * 5, KBDY + i / 7, KeyColor (ch), ch);
@@ -119,11 +114,10 @@ public class Wordle {
 
       // Message for a word which is not in the dictionary
       string error = mBadWord != null ? $"{mBadWord} is not a word" : new string (' ', 20);
-      Put (mCenter - 10, RESULTY + 1, Yellow, error);
+      if (mOutput != null && mBadWord != null) Put (mCenter - 10, RESULTY + 1, Yellow, error);
    }
 
-   // Returns the color of each letter of a submitted guess. A letter is marked (green or blue)
-   // only as many times as it occurs in the secret word, and green gets the first priority
+   // Returns letter colors, prioritizing green and limiting matches to their count in the secret word.
    ConsoleColor[] Score (string guess) {
       var colors = new ConsoleColor[LETTERS];
       var unmatched = new List<char> ();
@@ -138,9 +132,9 @@ public class Wordle {
 
    // Returns the color of a letter in the keyboard
    ConsoleColor KeyColor (char ch) {
-      if (mY == 0) return White;                                        // Nothing submitted yet
+      if (mY == 0) return White;
       string recent = mGuess[mY - 1];
-      if (recent.Contains (ch) && mWord.Contains (ch))                  // In the recent guess
+      if (recent.Contains (ch) && mWord.Contains (ch))
          return Enumerable.Range (0, LETTERS).Any (i => recent[i] == ch && mWord[i] == ch) ? Green : Blue;
       return mGuess.Take (mY).Any (a => a.Contains (ch)) ? DarkGray : White;
    }
@@ -180,10 +174,7 @@ public class Wordle {
    }
    #endregion
 
-   #region Private data ---------------------------------------------
-   const int TRIES = 6, LETTERS = 5;
-   const int GRIDY = 1, KBDY = 14, RESULTY = 18;   // Screen rows
-
+   #region Private Data ---------------------------------------------
    bool GameOver => mSucceeded || mFailed;
    bool mSucceeded;           // User succeeded in guessing the word
    bool mFailed;              // User failed to guess the word
@@ -197,6 +188,11 @@ public class Wordle {
    StringBuilder? mOutput;    // Non-null while saving the board to a file
    int mRow;                  // Last row written to mOutput
    #endregion
+
+   #region Constants ------------------------------------------------
+   const int TRIES = 6, LETTERS = 5;
+   const int GRIDY = 1, KBDY = 14, RESULTY = 18;   // Screen rows
+   #endregion
 }
 #endregion
 
@@ -205,4 +201,3 @@ class Program {
    static void Main () => new Wordle ().Run ();
 }
 #endregion
-

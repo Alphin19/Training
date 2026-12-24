@@ -20,4 +20,8 @@
     <ProjectReference Include="..\A14.2\A14.2.csproj" />
   </ItemGroup>
 
+	<ItemGroup>
+		<None Update="Reference\*.txt" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
 </Project>
