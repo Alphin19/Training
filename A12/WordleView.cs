@@ -17,7 +17,7 @@ class WordleView {
    #region Methods --------------------------------------------------
    // Runs the game
    public void Run () {
-      ClearScreen ();
+      Clear ();
       try {
          Display ();
          while (!mGame.IsGameOver) {
@@ -68,17 +68,10 @@ class WordleView {
    #endregion
 
    #region Implementation -------------------------------------------
-   static void ClearScreen () {
-      OutputEncoding = Encoding.UTF8;
-      ResetColor ();
-      Clear ();
-      Write ("\x1b[2J\x1b[3J\x1b[H");
-      CursorVisible = false;
-   }
    // Displays the game
    void Display () {
       if (mWindowWidth != WindowWidth) {
-         ClearScreen ();
+         Clear ();
          mWindowWidth = WindowWidth;
       }
       int boardX = Math.Max (0, (mWindowWidth - 15) / 2);
