@@ -18,6 +18,7 @@ class WordleView {
    // Runs the game
    public void Run () {
       Clear ();
+      CursorVisible = false;
       try {
          Display ();
          while (!mGame.IsGameOver) {
