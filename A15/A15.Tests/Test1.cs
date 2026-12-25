@@ -21,15 +21,15 @@ public sealed class CustomPriorityQueueTest {
    public void TestEmptyDequeue () {
       mQueue.Clear ();
       mQueue.Enqueue (45);
-      bool isThrown = false;
+      bool iThrown = false;
       for (int i = 0; i < 2; i++) {
          try {
             mQueue.Dequeue ();
          } catch (InvalidOperationException) {
-            isThrown = true;
+            iThrown = true;
          }
       }
-      Assert.IsTrue (isThrown);
+      Assert.IsTrue (iThrown);
       Assert.IsTrue (mQueue.IsEmpty);
    }
 
@@ -40,8 +40,7 @@ public sealed class CustomPriorityQueueTest {
       List<int> nums = [85, 42, 96, 27, 42, 18, 9, 51, 33, 0, -34];
       nums.ForEach (mQueue.Enqueue);
       nums.Sort ();
-      int idx = 0,
-      count = nums.Count;
+      int idx = 0, count = nums.Count;
       while (!mQueue.IsEmpty) {
          Assert.AreEqual (count--, mQueue.Count);
          Assert.AreEqual (nums[idx++], mQueue.Dequeue ());
