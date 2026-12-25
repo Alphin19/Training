@@ -10,5 +10,5 @@ using System.Text;
 
 Wordle wordle = new ();
 WordleView view = new (wordle);
-OutputEncoding = new UnicodeEncoding ();
+OutputEncoding = Encoding.UTF8;
 view.Run ();

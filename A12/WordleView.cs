@@ -5,7 +5,6 @@
 // WordleView.cs
 // Implements the Wordle game Console UI Logic.
 // ------------------------------------------------------------------------------------------------
-using System.Text;
 using static System.Console;
 
 #region class WordleView --------------------------------------------------------------------------
@@ -17,8 +16,8 @@ class WordleView {
    #region Methods --------------------------------------------------
    // Runs the game
    public void Run () {
-      Clear ();
       CursorVisible = false;
+      Clear ();
       try {
          Display ();
          while (!mGame.IsGameOver) {
