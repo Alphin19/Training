@@ -10,7 +10,7 @@ using PriorityQueue;
 #region class CustomPriorityQueueTest -------------------------------------------------------------
 [TestClass]
 ///<summary>Tests the Priority Queue implementation</summary>
-public sealed class CustomPriorityQueueTest {
+public class CustomPriorityQueueTest {
    #region Constructor ----------------------------------------------
    public CustomPriorityQueueTest () => mQueue = new ();
    #endregion
